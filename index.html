@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FindIt – Smarte Produktnavigation für Ihr Geschäft</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0d0f12;
+      --paper: #f5f3ee;
+      --accent: #e8410a;
+      --accent2: #f7b731;
+      --mid: #4a4e58;
+      --light: #e2dfd8;
+      --card-bg: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ---------- NAV ---------- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5vw;
+      background: rgba(245,243,238,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--light);
+    }
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.5rem; letter-spacing: -0.03em;
+      color: var(--ink); text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav ul a {
+      font-size: 0.9rem; font-weight: 500; color: var(--mid);
+      text-decoration: none; letter-spacing: 0.02em;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--accent); }
+    .nav-cta {
+      background: var(--ink); color: var(--paper) !important;
+      padding: 0.55rem 1.3rem; border-radius: 50px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--accent) !important; color: #fff !important; }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 7rem 5vw 4rem;
+      gap: 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; right: -8vw; top: -10vh;
+      width: 65vw; height: 120vh;
+      background: radial-gradient(ellipse at 60% 40%, #f7b73130 0%, transparent 70%),
+                  radial-gradient(ellipse at 30% 80%, #e8410a18 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-label {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent);
+      border: 1px solid var(--accent); border-radius: 50px;
+      padding: 0.35rem 1rem; margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 800; line-height: 1.05;
+      letter-spacing: -0.03em; margin-bottom: 1.5rem;
+    }
+    .hero h1 em {
+      font-style: normal; color: var(--accent);
+      position: relative; white-space: nowrap;
+    }
+    .hero h1 em::after {
+      content: '';
+      position: absolute; bottom: 2px; left: 0; right: 0;
+      height: 3px; background: var(--accent2); border-radius: 2px;
+    }
+    .hero p {
+      font-size: 1.1rem; line-height: 1.7; color: var(--mid);
+      max-width: 480px; margin-bottom: 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+      padding: 0.85rem 2rem; border-radius: 50px;
+      font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; letter-spacing: 0.01em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px #e8410a40;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px #e8410a50; }
+    .btn-ghost {
+      color: var(--ink); border: 1.5px solid var(--ink);
+      padding: 0.85rem 2rem; border-radius: 50px;
+      font-weight: 500; font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+
+    /* Hero visual – mock screen */
+    .hero-visual {
+      position: relative; display: flex; justify-content: center; align-items: center;
+      animation: floatIn 0.9s ease both 0.2s;
+    }
+    @keyframes floatIn {
+      from { opacity:0; transform: translateY(30px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    .screen-wrap {
+      width: min(420px, 80vw);
+      background: var(--ink); border-radius: 20px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 30px 80px rgba(13,15,18,0.35);
+      position: relative;
+    }
+    .screen-wrap::before {
+      content: '';
+      position: absolute; top: -2px; left: 20%; right: 20%;
+      height: 3px; border-radius: 0 0 4px 4px;
+      background: var(--accent);
+    }
+    .screen-top {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .screen-dots span {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    }
+    .screen-dots span:nth-child(1) { background: #ff5f56; }
+    .screen-dots span:nth-child(2) { background: #ffbd2e; }
+    .screen-dots span:nth-child(3) { background: #27c93f; }
+    .screen-title {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: #5a5f6b;
+    }
+    .search-bar {
+      background: #1c1f27; border-radius: 10px; padding: 0.8rem 1rem;
+      margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.7rem;
+    }
+    .search-bar svg { flex-shrink: 0; }
+    .search-bar span {
+      font-size: 0.95rem; color: #8a90a0; font-style: italic;
+    }
+    .result-card {
+      background: #1c1f27; border-radius: 12px; padding: 1.2rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .result-card.active { background: #e8410a; }
+    .result-product {
+      font-size: 0.8rem; color: #8a90a0; margin-bottom: 0.4rem; letter-spacing: 0.04em;
+    }
+    .result-card.active .result-product { color: #ffcfbb; }
+    .result-location {
+      font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800;
+      color: #fff; letter-spacing: -0.02em;
+    }
+    .result-sub {
+      font-size: 0.78rem; color: #8a90a0; margin-top: 0.3rem;
+    }
+    .result-card.active .result-sub { color: #ffcfbb; }
+    .tag-row {
+      display: flex; gap: 0.5rem; margin-top: 0.6rem;
+    }
+    .tag {
+      font-size: 0.7rem; background: #282c37; color: #8a90a0;
+      padding: 0.25rem 0.6rem; border-radius: 20px;
+    }
+    .result-card.active .tag { background: #c73208; color: #ffd0bb; }
+
+    /* ---------- STRIP ---------- */
+    .strip {
+      background: var(--ink); color: var(--paper);
+      padding: 1.2rem 5vw; overflow: hidden;
+    }
+    .strip-inner {
+      display: flex; gap: 3rem;
+      animation: ticker 22s linear infinite;
+      white-space: nowrap;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .strip-item {
+      font-family: 'Syne', sans-serif; font-size: 0.85rem;
+      font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .strip-dot { color: var(--accent2); font-size: 1.2rem; }
+
+    /* ---------- HOW IT WORKS ---------- */
+    .section { padding: 7rem 5vw; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 800;
+      line-height: 1.1; letter-spacing: -0.03em;
+      margin-bottom: 1.2rem; max-width: 560px;
+    }
+    .section-sub {
+      color: var(--mid); line-height: 1.7; max-width: 520px;
+      font-size: 1.05rem; margin-bottom: 4rem;
+    }
+    .steps {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .step {
+      background: var(--card-bg); border-radius: 16px;
+      padding: 2rem 1.6rem;
+      border: 1px solid var(--light);
+      position: relative; overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .step:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(13,15,18,0.1); }
+    .step-num {
+      font-family: 'Syne', sans-serif; font-size: 3.5rem; font-weight: 800;
+      color: var(--light); line-height: 1;
+      position: absolute; top: 1rem; right: 1.2rem;
+    }
+    .step-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--ink); display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.2rem;
+    }
+    .step h3 {
+      font-family: 'Syne', sans-serif; font-size: 1.1rem;
+      font-weight: 700; margin-bottom: 0.6rem;
+    }
+    .step p { font-size: 0.92rem; color: var(--mid); line-height: 1.6; }
+
+    /* ---------- FEATURES ---------- */
+    .features-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+    .features-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .feat-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.2rem; border-radius: 12px;
+      transition: background 0.2s;
+      cursor: default;
+    }
+    .feat-item:hover { background: var(--card-bg); }
+    .feat-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border-radius: 10px; background: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .feat-item h4 {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: 1rem; margin-bottom: 0.35rem;
+    }
+    .feat-item p { font-size: 0.9rem; color: var(--mid); line-height: 1.55; }
+
+    /* display mockup side */
+    .display-mock {
+      background: var(--ink); border-radius: 24px;
+      padding: 3rem 2rem; text-align: center;
+      box-shadow: 0 24px 70px rgba(13,15,18,0.3);
+    }
+    .display-mock-label {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: #5a5f6b; margin-bottom: 2rem;
+    }
+    .big-location {
+      font-family: 'Syne', sans-serif; font-size: 5rem; font-weight: 800;
+      color: #fff; letter-spacing: -0.04em; line-height: 1;
+    }
+    .big-location span { color: var(--accent); }
+    .big-location .gang { color: var(--accent2); }
+    .display-mock p { color: #5a5f6b; font-size: 0.85rem; margin-top: 0.5rem; }
+    .divider { width: 40px; height: 2px; background: #2a2e3a; margin: 1.5rem auto; }
+    .product-name-mock {
+      font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700;
+      color: #d0d4df; margin-top: 1.5rem;
+    }
+    .arrow-down {
+      display: block; font-size: 2.5rem; color: var(--accent);
+      animation: bounce 1.6s ease-in-out infinite;
+      margin-top: 1.5rem;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(8px); }
+    }
+
+    /* ---------- BENEFITS ---------- */
+    .benefits { background: var(--ink); color: var(--paper); }
+    .benefits .section-title { color: var(--paper); }
+    .benefits .section-sub { color: #7a8090; }
+    .benefits-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px; background: #1f2330;
+      border: 1px solid #1f2330; border-radius: 16px; overflow: hidden;
+    }
+    .benefit {
+      background: var(--ink); padding: 2.5rem 2rem;
+      transition: background 0.2s;
+    }
+    .benefit:hover { background: #131620; }
+    .benefit-num {
+      font-family: 'Syne', sans-serif; font-size: 2.8rem; font-weight: 800;
+      color: var(--accent); line-height: 1; margin-bottom: 0.5rem;
+    }
+    .benefit h4 {
+      font-family: 'Syne', sans-serif; font-size: 1rem;
+      font-weight: 700; margin-bottom: 0.5rem;
+    }
+    .benefit p { font-size: 0.88rem; color: #7a8090; line-height: 1.55; }
+
+    /* ---------- CTA ---------- */
+    .cta-section {
+      text-align: center; padding: 7rem 5vw;
+      background: radial-gradient(ellipse at 50% 50%, #f7b73120 0%, transparent 70%);
+    }
+    .cta-section .section-title { margin: 0 auto 1.2rem; text-align: center; }
+    .cta-section .section-sub { margin: 0 auto 2.5rem; text-align: center; }
+    .contact-form {
+      max-width: 480px; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .form-row { display: flex; gap: 1rem; }
+    .form-row input { flex: 1; }
+    input, textarea {
+      width: 100%;
+      background: var(--card-bg); border: 1.5px solid var(--light);
+      border-radius: 10px; padding: 0.85rem 1rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.95rem;
+      color: var(--ink); outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 110px; }
+    .form-submit {
+      background: var(--accent); color: #fff;
+      border: none; border-radius: 50px;
+      padding: 1rem 2.5rem;
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+      cursor: pointer; letter-spacing: 0.02em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px #e8410a35;
+    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 28px #e8410a50; }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: var(--ink); color: #5a5f6b;
+      padding: 2rem 5vw; display: flex;
+      align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    footer .logo { color: var(--paper); }
+    footer p { font-size: 0.85rem; }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin: 0 auto 2.5rem; }
+      .hero-btns { justify-content: center; }
+      .hero-visual { display: none; }
+      .features-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+      .form-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">Find<span>It</span></a>
+  <ul>
+    <li><a href="#how">So funktioniert's</a></li>
+    <li><a href="#features">Funktionen</a></li>
+    <li><a href="#vorteile">Vorteile</a></li>
+    <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text" style="animation: floatIn 0.8s ease both;">
+    <div class="hero-label">Smarte In-Store Navigation</div>
+    <h1>Kein Produkt bleibt<br><em>unentdeckt</em></h1>
+    <p>Kleine Displays im Laden zeigen Ihren Kunden sofort, wo ein gesuchtes Produkt steht – präzise nach <strong>Regal</strong> und <strong>Gang</strong>. Weniger Fragen, mehr Kaufabschlüsse.</p>
+    <div class="hero-btns">
+      <a href="#kontakt" class="btn-primary">Demo anfragen</a>
+      <a href="#how" class="btn-ghost">So funktioniert's</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="screen-wrap">
+      <div class="screen-top">
+        <div class="screen-dots"><span></span><span></span><span></span></div>
+        <span class="screen-title">FindIt · Display</span>
+      </div>
+      <div class="search-bar">
+        <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="#8a90a0" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <span>„Wo ist die Olivenöl-Flasche?"</span>
+      </div>
+      <div class="result-card active">
+        <div class="result-product">🫒 Olivenöl Extra Vergine 500ml</div>
+        <div class="result-location">Regal C · Gang 4</div>
+        <div class="result-sub">Linke Seite, mittleres Fach</div>
+        <div class="tag-row">
+          <span class="tag">Lebensmittel</span>
+          <span class="tag">ca. 30m entfernt</span>
+        </div>
+      </div>
+      <div class="result-card">
+        <div class="result-product">🧴 Olivenöl-Spray 250ml</div>
+        <div class="result-location">Regal C · Gang 4</div>
+        <div class="result-sub">Direkt daneben</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span class="strip-item"><span class="strip-dot">✦</span> Einfache Installation</span>
+    <span class="strip-item"><span class="strip-dot">✦</span> Regal nach Buchstabe</span>
+    <span class="strip-item"><span class="strip-dot">✦</span> Gang nach Nummer</span>
+    <span class="strip-item"><span class="strip-dot">✦</span> Weniger Personal-Anfragen</span>
+    <span class="strip-item"><span class="strip-dot">✦</span> Zufriedene Kunden</span>
+    <span class="strip-item"><span class="strip-dot">✦</span> Mehr Umsatz</span>
+    <span class="strip-item"><span class="strip-dot">✦</span> Einfache Installation</span>
+    <span class="strip-item"><span class="strip-dot">✦</span> Regal nach Buchstabe</span>
+    <span class="strip-item"><span class="strip-dot">✦</span> Gang nach Nummer</span>
+    <span class="strip-item"><span class="strip-dot">✦</span> Weniger Personal-Anfragen</span>
+    <span class="strip-item"><span class="strip-dot">✦</span> Zufriedene Kunden</span>
+    <span class="strip-item"><span class="strip-dot">✦</span> Mehr Umsatz</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="section-label">So funktioniert's</div>
+  <h2 class="section-title">In drei Schritten zum smarten Laden</h2>
+  <p class="section-sub">Unser System ist schnell eingerichtet und sofort einsatzbereit – ohne technisches Vorwissen.</p>
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">01</span>
+      <div class="step-icon">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#f5f3ee" stroke-width="2">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <polyline points="8 21 12 17 16 21"/>
+        </svg>
+      </div>
+      <h3>Display aufstellen</h3>
+      <p>Die kompakten Bildschirme werden an strategischen Punkten im Laden platziert – Eingang, Gänge oder Kassen.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">02</span>
+      <div class="step-icon">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#f5f3ee" stroke-width="2">
+          <path d="M4 6h16M4 12h10M4 18h6"/>
+          <circle cx="19" cy="17" r="3"/>
+          <line x1="21.5" y1="19.5" x2="23" y2="21"/>
+        </svg>
+      </div>
+      <h3>Produkt suchen</h3>
+      <p>Der Kunde tippt ein Produkt ein oder wählt aus Kategorien. Das System kennt Ihren gesamten Warenbestand.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">03</span>
+      <div class="step-icon">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#f5f3ee" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+      </div>
+      <h3>Regal &amp; Gang angezeigt</h3>
+      <p>Das Display zeigt sofort: <strong style="color:var(--paper)">Regal C · Gang 4</strong>. Klar, groß, unmissverständlich.</p>
+    </div>
+    <div class="step">
+      <span class="step-num">04</span>
+      <div class="step-icon">
+        <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#f5f3ee" stroke-width="2">
+          <polyline points="9 11 12 14 22 4"/>
+          <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
+        </svg>
+      </div>
+      <h3>Produkt gefunden</h3>
+      <p>Kein Mitarbeiter musste gerufen werden. Der Kunde ist glücklich – und kauft.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features" style="background: var(--card-bg);">
+  <div class="features-grid">
+    <div>
+      <div class="section-label">Funktionen</div>
+      <h2 class="section-title">Alles, was Ihr Laden braucht</h2>
+      <p class="section-sub" style="margin-bottom: 2.5rem;">Entwickelt für den täglichen Einsatz im Einzelhandel – robust, intuitiv und wartungsarm.</p>
+      <div class="features-list">
+        <div class="feat-item">
+          <div class="feat-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#f5f3ee" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Kompakte Displays</h4>
+            <p>Kleine, stromsparende Bildschirme, die sich unauffällig in Ihr Ladendesign einfügen.</p>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#f5f3ee" stroke-width="2">
+              <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Klare Regal- &amp; Gang-Angabe</h4>
+            <p>Die Anzeige folgt Ihrer Laden-Logik: Regal nach Buchstabe (A, B, C…), Gang nach Zahl (1, 2, 3…).</p>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#f5f3ee" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Sofortantwort</h4>
+            <p>Keine Ladezeiten, kein Warten. Das Ergebnis erscheint in Sekundenschnelle.</p>
+          </div>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">
+            <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="#f5f3ee" stroke-width="2">
+              <path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Einfache Produktverwaltung</h4>
+            <p>Neue Produkte oder Umräumungen? Im Admin-Dashboard in Minuten aktualisiert.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- DISPLAY MOCKUP -->
+    <div class="display-mock">
+      <div class="display-mock-label">FindIt · Display-Vorschau</div>
+      <div style="font-size: 0.9rem; color: #8a90a0; margin-bottom: 1.5rem; font-style: italic;">"Wo ist Vollmilch 3,5% 1L?"</div>
+      <div class="product-name-mock">Vollmilch 3,5% · 1 Liter</div>
+      <div class="divider"></div>
+      <div class="big-location">
+        Regal <span>B</span><br>
+        Gang <span class="gang">2</span>
+      </div>
+      <p>Rechte Seite · oberes Fach</p>
+      <span class="arrow-down">↓</span>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="section benefits" id="vorteile">
+  <div class="section-label" style="color: var(--accent2);">Ihre Vorteile</div>
+  <h2 class="section-title">Warum FindIt sich lohnt</h2>
+  <p class="section-sub">Echte Ergebnisse für Ihren Laden – vom ersten Tag an.</p>
+  <div class="benefits-grid">
+    <div class="benefit">
+      <div class="benefit-num">↓70%</div>
+      <h4>Weniger Produktanfragen</h4>
+      <p>Ihr Personal kann sich auf wichtigere Aufgaben konzentrieren, statt Kunden durch den Laden zu führen.</p>
+    </div>
+    <div class="benefit">
+      <div class="benefit-num">↑92%</div>
+      <h4>Kundenzufriedenheit</h4>
+      <p>Kunden, die ein Produkt schnell finden, kaufen häufiger und kommen öfter wieder.</p>
+    </div>
+    <div class="benefit">
+      <div class="benefit-num">≤1h</div>
+      <h4>Setup-Zeit</h4>
+      <p>Display anschließen, Produkte importieren, fertig. Keine IT-Abteilung nötig.</p>
+    </div>
+    <div class="benefit">
+      <div class="benefit-num">24/7</div>
+      <h4>Immer verfügbar</h4>
+      <p>Das System läuft zuverlässig – auch wenn Ihr Team beschäftigt oder unterbesetzt ist.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / KONTAKT -->
+<section class="section cta-section" id="kontakt">
+  <div class="section-label">Jetzt starten</div>
+  <h2 class="section-title">Kostenlose Demo anfragen</h2>
+  <p class="section-sub">Wir zeigen Ihnen, wie FindIt in Ihrem Laden aussieht – unverbindlich und persönlich.</p>
+  <div class="contact-form">
+    <div class="form-row">
+      <input type="text" placeholder="Ihr Name" />
+      <input type="text" placeholder="Unternehmen" />
+    </div>
+    <input type="email" placeholder="E-Mail-Adresse" />
+    <input type="tel" placeholder="Telefonnummer (optional)" />
+    <textarea placeholder="Kurze Beschreibung Ihres Ladens (optional)"></textarea>
+    <button class="form-submit">Demo anfragen →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="logo" href="#">Find<span>It</span></a>
+  <p>© 2026 FindIt. Smarte Produktnavigation für den Einzelhandel.</p>
+</footer>
+
+</body>
+</html>
